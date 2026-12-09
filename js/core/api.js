@@ -108,15 +108,30 @@ export async function pingIA() {
 
 /** Imágenes protegidas: se piden con el token y se exponen como URL de objeto (con caché). */
 const cacheImagenes = new Map();
-export async function urlImagen(radiografiaId) {
-  if (cacheImagenes.has(radiografiaId)) return cacheImagenes.get(radiografiaId);
-  const p = api.blob(`/api/radiografias/${radiografiaId}/archivo`).then((b) => ({ url: URL.createObjectURL(b), blob: b }));
-  cacheImagenes.set(radiografiaId, p);
-  p.catch(() => cacheImagenes.delete(radiografiaId));
+function pedirBlob(clave, ruta, alternativa = null) {
+  if (cacheImagenes.has(clave)) return cacheImagenes.get(clave);
+  const p = api.blob(ruta)
+    .catch((e) => (alternativa && [404, 405].includes(e.status) ? api.blob(alternativa) : Promise.reject(e)))
+    .then((b) => ({ url: URL.createObjectURL(b), blob: b }));
+  cacheImagenes.set(clave, p);
+  p.catch(() => cacheImagenes.delete(clave));
   return p;
 }
+/** Imagen para mostrar del estudio: la propia imagen, o el corte representativo si es PDF / DICOM / NIfTI / ZIP. */
+export const urlImagen = (radiografiaId) =>
+  pedirBlob(radiografiaId, `/api/radiografias/${radiografiaId}/vista?modo=corte`, `/api/radiografias/${radiografiaId}/archivo`);
+/** Imagen con el mapa de calor de la última detección (solo si el análisis lo generó). */
+export const urlCalor = (radiografiaId) => pedirBlob(`${radiografiaId}:calor`, `/api/radiografias/${radiografiaId}/vista?modo=calor`);
+/** Miniatura nº `orden` de los cortes analizados de una detección. */
+export const urlMiniatura = (deteccionId, orden) =>
+  pedirBlob(`${deteccionId}:m${orden}`, `/api/detecciones/${deteccionId}/vista?modo=mini&orden=${orden}`);
 export function olvidarImagen(radiografiaId) {
-  const p = cacheImagenes.get(radiografiaId);
-  cacheImagenes.delete(radiografiaId);
-  p?.then((x) => URL.revokeObjectURL(x.url)).catch(() => {});
+  // También la vista de calor y las miniaturas: tras analizar de nuevo cambian.
+  for (const k of [...cacheImagenes.keys()]) {
+    if (k === radiografiaId || String(k).startsWith(`${radiografiaId}:`)) {
+      const p = cacheImagenes.get(k);
+      cacheImagenes.delete(k);
+      p?.then((x) => URL.revokeObjectURL(x.url)).catch(() => {});
+    }
+  }
 }

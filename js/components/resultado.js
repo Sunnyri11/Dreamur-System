@@ -55,6 +55,7 @@ export function panelResultado(det, rx = null, { audiencia = 'paciente', accione
        <div class="stack" style="gap:.55rem">
          <div class="prob ${det.tieneTumor ? 'fuerte' : ''}"><span class="nom"><b>Confianza</b></span>
            <span class="pista"><i style="width:${Math.round((det.confianza ?? 0) * 100)}%"></i></span><span class="val">${pct(det.confianza)}</span></div>
+         ${(det.cortesVista?.length ?? 0) > 1 ? `<p class="dim" style="margin:.2rem 0 0;font-size:var(--t-xs)">El estudio tiene ${det.nCortes} cortes; la IA analizó ${det.cortesVista.length} representativos y decidió con todos ellos.</p>` : ''}
          ${probs.length ? `<div class="label" style="margin-top:.4rem">Probabilidad por tipo</div>` : ''}
          ${probs.map(([k, p], i) => `<div class="prob ${i === 0 && det.tieneTumor ? 'fuerte' : ''}"><span class="nom" title="${esc(nombreTumor(k))}">${esc(nombreTumor(k))}</span>
            <span class="pista"><i style="width:${Math.round(p * 100)}%"></i></span><span class="val">${pct(p)}</span></div>`).join('')}

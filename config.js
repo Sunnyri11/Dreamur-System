@@ -47,9 +47,14 @@ export const CONFIG = Object.freeze({
   /** Debe coincidir con Jwt:ExpiraMinutos del backend (240 = 4 horas). Solo se usa si el servidor no informa la expiración. */
   SESION_MINUTOS: 240,
 
-  /** Imágenes: mismas reglas que el backend. */
+  /**
+   * Archivos de estudio. Mismas reglas que el backend (Storage:MaxFileMb, por defecto 20 MB: si subes el
+   * límite en Render con la variable Storage__MaxFileMb, súbelo también aquí).
+   */
   MAX_ARCHIVO_MB: 20,
   TIPOS_IMAGEN: ['image/jpeg', 'image/png', 'image/webp'],
+  /** Extensiones admitidas: imagen, PDF con cortes, DICOM, NIfTI y ZIP (de imágenes, DICOM o NIfTI). */
+  EXTENSIONES_ESTUDIO: ['.jpg', '.jpeg', '.png', '.webp', '.pdf', '.dcm', '.nii', '.nii.gz', '.zip'],
 
   DEBUG: !USAR_RENDER,
 });

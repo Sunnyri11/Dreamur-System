@@ -5,11 +5,12 @@
 import { esc, fecha, pct, nombreTumor, MODALIDADES, ESTADOS, ORIGENES } from '../core/format.js';
 import { icono } from '../core/icons.js';
 import { el, modal, cargando, confirmar, accion, ok, fallo } from '../core/ui.js';
-import { urlImagen } from '../core/api.js';
+import { olvidarImagen } from '../core/api.js';
 import { radiografiasService, deteccionesService, etiquetasService } from '../services/radiografias.service.js';
 import { pacientesService } from '../services/pacientes.service.js';
 import { catalogoService } from '../services/catalogo.service.js';
 import { visor, activarVisor } from './visor.js';
+import { cargarVistas, textoSinImagen } from './vistas.js';
 import { panelResultado, panelAnalizando, marcoVisor } from './resultado.js';
 import { informeEstudio, descargarInforme } from './informe.js';
 import { opciones } from './forms.js';
@@ -30,16 +31,16 @@ export async function abrirEstudio(rx, { usuario, paciente = null, alCambiar = (
   const m = modal({ titulo: 'Estudio cerebral', cuerpo: cargando('Cargando estudio…'), pie: [btnEliminar, btnReanalizar, btnPdf], tamano: 'ancho' });
   [btnEliminar, btnReanalizar, btnPdf].forEach((b) => (b.disabled = true));
 
-  let actual = rx, historial = [], src = null, tipos = [];
+  let actual = rx, historial = [], vistas = { src: null, srcCalor: null, cortes: [], nCortes: 1 }, tipos = [];
 
   async function cargar() {
-    const [fresco, hist, img, cat] = await Promise.all([
+    const [fresco, hist, cat] = await Promise.all([
       radiografiasService.obtener(rx.id),
       deteccionesService.historial(rx.id),
-      urlImagen(rx.id).catch(() => null),
       staff ? catalogoService.tiposTumor().catch(() => []) : [],
     ]);
-    actual = fresco; historial = hist; src = img?.url ?? null; tipos = cat;
+    actual = fresco; historial = hist; tipos = cat;
+    vistas = await cargarVistas(fresco, hist[0] ?? null);
   }
 
   function pintar() {
@@ -55,7 +56,9 @@ export async function abrirEstudio(rx, { usuario, paciente = null, alCambiar = (
 
     const izquierda = `
       <div class="stack">
-        ${src ? visor({ src, zonas: invalida || !det ? [] : det.zonas, ...marcoVisor(det) }) : '<div class="alerta-caja lesion">No se pudo cargar la imagen.</div>'}
+        ${vistas.src || actual.archivo?.formato !== 'imagen'
+          ? visor({ ...vistas, zonas: invalida || !det ? [] : det.zonas, ...marcoVisor(det), sinImagen: textoSinImagen(actual) })
+          : '<div class="alerta-caja lesion">No se pudo cargar la imagen.</div>'}
         <dl class="meta-lista">
           <dt>Paciente</dt><dd>${esc(actual.pacienteNombre || '—')} ${actual.pacienteCodigo ? `<span class="codigo">${esc(actual.pacienteCodigo)}</span>` : ''}</dd>
           <dt>Origen</dt><dd>${esc(ORIGENES[actual.origen] || actual.origen)}</dd>
@@ -110,9 +113,10 @@ export async function abrirEstudio(rx, { usuario, paciente = null, alCambiar = (
   async function recargar() { await cargar(); pintar(); }
 
   btnReanalizar.onclick = () => accion(btnReanalizar, async () => {
-    m.body.innerHTML = `<div class="grid g-2" style="align-items:start"><div>${src ? visor({ src, escaneando: true }) : ''}</div>${panelAnalizando()}</div>`;
+    m.body.innerHTML = `<div class="grid g-2" style="align-items:start"><div>${visor({ src: vistas.src, escaneando: true, sinImagen: 'Extrayendo y analizando los cortes…' })}</div>${panelAnalizando()}</div>`;
     try { await deteccionesService.analizar(actual.id); ok('Análisis terminado.'); }
     catch (e) { fallo(e); }
+    olvidarImagen(actual.id);   // el corte principal y el mapa de calor cambian con cada análisis
     await recargar(); alCambiar();
   });
 

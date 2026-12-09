@@ -130,3 +130,38 @@ export function enlazarFuerza(input, barra) {
     const i = barra.querySelector('i'); i.style.width = `${(n / 4) * 100}%`; i.style.background = colores[n];
   });
 }
+
+
+/** Botón «ver / ocultar» en TODOS los campos de contraseña (también los que se crean después, p. ej. en modales). */
+function envolverPassword(input) {
+  if (input.dataset.pwVer || input.closest('.pw-wrap')) return;
+  input.dataset.pwVer = '1';
+  const wrap = document.createElement('div');
+  wrap.className = 'pw-wrap';
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pw-ver';
+  b.setAttribute('aria-label', 'Mostrar contraseña'); b.setAttribute('aria-pressed', 'false'); b.title = 'Mostrar contraseña';
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="tachar" d="M4 4l16 16"/>'}</svg>`;
+  b.addEventListener('click', () => {
+    const ver = input.type === 'password';
+    input.type = ver ? 'text' : 'password';
+    b.classList.toggle('on', ver);
+    b.setAttribute('aria-pressed', String(ver));
+    const t = ver ? 'Ocultar contraseña' : 'Mostrar contraseña';
+    b.setAttribute('aria-label', t); b.title = t;
+    input.focus({ preventScroll: true });
+  });
+  wrap.appendChild(b);
+}
+export function enlazarVerPassword(raiz = document) {
+  raiz.querySelectorAll('input[type=password]').forEach(envolverPassword);
+}
+if (typeof document !== 'undefined') {
+  const iniciar = () => {
+    enlazarVerPassword();
+    new MutationObserver(() => enlazarVerPassword()).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+}

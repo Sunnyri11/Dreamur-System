@@ -35,13 +35,64 @@ export function campoModelo3D(det) {
     </details>`;
 }
 
-export function activarModelo3D(raiz, det) {
+export function activarModelo3D(raiz, det, { esMedico = false } = {}) {
   const caja = raiz.querySelector('[data-m3d]');
   if (!caja || !det) return;
   const cuerpo = caja.querySelector('[data-m3d-cuerpo]');
   let modelo = null;
   let plano = 'auto';
+  let calidad = 'medio';
   let consultado = false;
+  // Ajuste manual (solo médico): desplazamiento en % del semieje del cerebro y tamaño en %.
+  let ajuste = { x: 0, y: 0, z: 0, escala: 100 };
+
+  const leerAjuste = (m) => {
+    const a = m?.parametros?.ajuste_manual;
+    ajuste = a
+      ? { x: Math.round(a.desplazamiento[0] * 100), y: Math.round(a.desplazamiento[1] * 100),
+          z: Math.round(a.desplazamiento[2] * 100), escala: Math.round(a.escala * 100) }
+      : { x: 0, y: 0, z: 0, escala: 100 };
+  };
+  const hayAjuste = () => ajuste.x || ajuste.y || ajuste.z || ajuste.escala !== 100;
+
+  /** Cuerpo de la solicitud. El ajuste solo se envía si el usuario es médico (el servidor también lo exige). */
+  const opciones = (regenerar) => {
+    const o = { plano, calidad, regenerar };
+    if (esMedico && hayAjuste()) {
+      o.desplazamiento = [ajuste.x / 100, ajuste.y / 100, ajuste.z / 100];
+      o.escala = ajuste.escala / 100;
+    }
+    return o;
+  };
+
+  const selectorCalidad = () => `
+    <label class="m3d-plano">Calidad
+      <select class="select" data-calidad>
+        <option value="medio"${calidad === 'medio' ? ' selected' : ''}>Normal</option>
+        <option value="alto"${calidad === 'alto' ? ' selected' : ''}>Alta (más detalle)</option>
+      </select>
+    </label>`;
+
+  const deslizador = (clave, etiqueta, min, max, unidad = '') => `
+    <label class="m3d-desl">${etiqueta}
+      <input type="range" min="${min}" max="${max}" step="1" value="${ajuste[clave]}" data-ajuste="${clave}">
+      <output data-salida="${clave}">${ajuste[clave]}${unidad}</output>
+    </label>`;
+
+  const panelMedico = () => !esMedico ? '' : `
+    <fieldset class="m3d-medico">
+      <legend>Ajuste del médico</legend>
+      <p class="m3d-nota">Si considera que la zona no está bien ubicada, puede moverla y regenerar el modelo.
+        El ajuste queda guardado en los parámetros del modelo y solo lo puede hacer el médico.</p>
+      ${deslizador('x', 'Izquierda ⟷ derecha del paciente', -100, 100, ' %')}
+      ${deslizador('y', 'Atrás ⟷ adelante', -100, 100, ' %')}
+      ${deslizador('z', 'Abajo ⟷ arriba', -100, 100, ' %')}
+      ${deslizador('escala', 'Tamaño de la zona', 50, 200, ' %')}
+      <div class="row">
+        <button type="button" class="btn btn-sm btn-primario" data-aplicar>${icono('refrescar')}Aplicar y regenerar</button>
+        <button type="button" class="btn btn-sm" data-restablecer>Restablecer posición del detector</button>
+      </div>
+    </fieldset>`;
 
   const selector = () => `
     <label class="m3d-plano">Corte
@@ -57,8 +108,8 @@ export function activarModelo3D(raiz, det) {
     if (!modelo) {
       cuerpo.innerHTML = `
         <p class="dim" style="margin:0">Crea una vista 3D aproximada del cerebro con la zona que marcó la IA. Es opcional y no cambia el resultado.</p>
-        <div class="row">${selector()}<button type="button" class="btn btn-sm btn-primario" data-generar>${icono('cerebro')}Generar modelo 3D</button></div>
-        ${nota}`;
+        <div class="row">${selector()}${selectorCalidad()}<button type="button" class="btn btn-sm btn-primario" data-generar>${icono('cerebro')}Generar modelo 3D</button></div>
+        ${panelMedico()}${nota}`;
     } else {
       const corte = modelo.parametros?.corte;
       const dudoso = corte?.dudoso
@@ -71,24 +122,38 @@ export function activarModelo3D(raiz, det) {
         ${dudoso}
         <div class="row">
           <button type="button" class="btn btn-sm btn-primario" data-ver>${icono('ojo')}Ver en 3D</button>
-          ${selector()}
+          ${selector()}${selectorCalidad()}
           <button type="button" class="btn btn-sm" data-regenerar>${icono('refrescar')}Regenerar</button>
         </div>
-        ${nota}`;
+        ${panelMedico()}${nota}`;
     }
 
     cuerpo.querySelector('[data-plano]')?.addEventListener('change', (e) => { plano = e.target.value; });
+    cuerpo.querySelector('[data-calidad]')?.addEventListener('change', (e) => { calidad = e.target.value; });
+    cuerpo.querySelectorAll('[data-ajuste]').forEach((r) => r.addEventListener('input', () => {
+      ajuste[r.dataset.ajuste] = Number(r.value);
+      cuerpo.querySelector(`[data-salida="${r.dataset.ajuste}"]`).textContent = `${r.value} %`;
+    }));
+    const regenerarCon = (btn, texto) => accion(btn, async () => {
+      modelo = await modelos3dService.generar(det.id, opciones(true));
+      ok(texto);
+      pintar();
+    });
+    const aplicar = cuerpo.querySelector('[data-aplicar]');
+    if (aplicar) aplicar.onclick = () => regenerarCon(aplicar, 'Posición del tumor ajustada.');
+    const restablecer = cuerpo.querySelector('[data-restablecer]');
+    if (restablecer) restablecer.onclick = () => { ajuste = { x: 0, y: 0, z: 0, escala: 100 }; regenerarCon(restablecer, 'Posición restablecida.'); };
 
     const generar = cuerpo.querySelector('[data-generar]');
     if (generar) generar.onclick = () => accion(generar, async () => {
-      modelo = await modelos3dService.generar(det.id, { plano, regenerar: false });
+      modelo = await modelos3dService.generar(det.id, opciones(false));
       ok('Modelo 3D generado.');
       pintar();
     });
 
     const regenerar = cuerpo.querySelector('[data-regenerar]');
     if (regenerar) regenerar.onclick = () => accion(regenerar, async () => {
-      modelo = await modelos3dService.generar(det.id, { plano, regenerar: true });
+      modelo = await modelos3dService.generar(det.id, opciones(true));
       ok('Modelo 3D actualizado.');
       pintar();
     });
@@ -105,6 +170,8 @@ export function activarModelo3D(raiz, det) {
       modelo = await modelos3dService.obtener(det.id);
       const corte = modelo?.parametros?.corte;
       if (corte?.origen === 'manual' && PLANOS[corte.plano]) plano = corte.plano;
+      if (modelo?.parametros?.calidad === 'alto') calidad = 'alto';
+      leerAjuste(modelo);
       pintar();
     } catch (e) {
       consultado = false;                       // permite reintentar al cerrar y abrir
@@ -301,6 +368,10 @@ function estilos() {
     .m3d-cuerpo { display: grid; gap: .6rem; padding-top: .6rem; }
     .m3d-plano { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--t-xs); color: var(--tinta-2); }
     .m3d-plano .select { width: auto; min-width: 0; padding: .3rem .5rem; font-size: var(--t-xs); }
+    .m3d-medico { display: grid; gap: .5rem; margin: 0; padding: .7rem .8rem; border: 1px dashed var(--linea); border-radius: var(--r-ctrl); }
+    .m3d-medico legend { padding: 0 .3rem; font-size: var(--t-xs); font-weight: 600; color: var(--tinta-2); }
+    .m3d-desl { display: grid; grid-template-columns: 1fr minmax(0, 1.4fr) 3.2rem; align-items: center; gap: .5rem; font-size: var(--t-xs); color: var(--tinta-2); }
+    .m3d-desl output { text-align: right; font-variant-numeric: tabular-nums; }
     .m3d-nota { margin: 0; font-size: var(--t-xs); color: var(--tinta-3); }
     .m3d-lienzo { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; max-height: 62vh;
       overflow: hidden; border-radius: var(--r-ctrl); background: #030916; border: 1px solid var(--linea); }

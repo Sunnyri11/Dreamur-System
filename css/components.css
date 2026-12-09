@@ -23,7 +23,7 @@
 @keyframes giro { to { transform: rotate(360deg); } }
 
 /* ───── Formularios ───── */
-.field { display: grid; gap: .35rem; }
+.field { display: grid; gap: .35rem; align-content: start; }   /* evita que un campo se estire cuando su vecino tiene aviso/barra debajo */
 .field > label, .label { font-size: var(--t-sm); font-weight: 500; color: var(--tinta-2); }
 .field .req::after { content: ' *'; color: var(--lesion); }
 .input, .select, .textarea {
@@ -44,6 +44,16 @@
 .form-grid .full { grid-column: 1 / -1; }
 .check { display: flex; gap: .6rem; align-items: flex-start; font-size: var(--t-sm); color: var(--tinta-2); cursor: pointer; }
 .check input { margin-top: .22rem; width: 17px; height: 17px; accent-color: var(--holo); flex: none; }
+/* Contraseña con botón «ver / ocultar» */
+.pw-wrap { position: relative; display: block; }
+.pw-wrap .input { padding-right: 2.9rem; }
+.pw-ver { position: absolute; top: 50%; right: .35rem; transform: translateY(-50%); width: 2.2rem; height: 2.2rem; display: grid; place-items: center;
+  background: transparent; border: 0; border-radius: 8px; color: var(--tinta-3); cursor: pointer; }
+.pw-ver:hover { color: var(--tinta); background: rgba(90, 215, 255, .08); }
+.pw-ver:focus-visible { outline: 2px solid var(--holo); outline-offset: 1px; }
+.pw-ver .tachar { opacity: 0; }
+.pw-ver.on { color: var(--holo); }
+.pw-ver.on .tachar { opacity: 1; }
 .pw-fuerza { height: 4px; border-radius: 4px; background: var(--casco-3); overflow: hidden; }
 .pw-fuerza i { display: block; height: 100%; width: 0; background: var(--lesion); transition: width .25s var(--ease), background .25s; }
 @media (max-width: 640px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -151,6 +161,7 @@
 .dropzone small { color: var(--tinta-3); }
 .preview-fila { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1rem; align-items: start; }
 .preview-fila .visor { aspect-ratio: 1; }
+.preview-fila.archivo { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 560px) { .preview-fila { grid-template-columns: minmax(0, 1fr); } }
 .pasos { display: flex; gap: .5rem; flex-wrap: wrap; font-size: var(--t-xs); }
 .paso { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .65rem; border-radius: var(--r-chip); background: var(--neutro-bg); color: var(--tinta-3); }
