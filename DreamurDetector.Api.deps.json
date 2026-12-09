@@ -17,7 +17,7 @@
           "DreamurDetector.Api.dll": {}
         }
       },
-      "AWSSDK.Core/4.1.1.1": {
+      "AWSSDK.Core/4.1.2": {
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "4.1.0",
           "System.IO.Hashing": "11.0.0"
@@ -25,7 +25,8 @@
         "runtime": {
           "lib/net10.0/AWSSDK.Core.dll": {
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "4.1.1.1"
+            "fileVersion": "4.1.2.0",
+            "localPath": "AWSSDK.Core.dll"
           }
         }
       },
@@ -33,29 +34,32 @@
         "runtime": {
           "lib/net10.0/AWSSDK.Extensions.Numerics.dll": {
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "4.1.0.0"
+            "fileVersion": "4.1.0.0",
+            "localPath": "AWSSDK.Extensions.Numerics.dll"
           }
         }
       },
-      "AWSSDK.S3/4.1.1": {
+      "AWSSDK.S3/4.1.4.1": {
         "dependencies": {
-          "AWSSDK.Core": "4.1.1.1"
+          "AWSSDK.Core": "4.1.2"
         },
         "runtime": {
           "lib/net10.0/AWSSDK.S3.dll": {
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "4.1.1.0"
+            "fileVersion": "4.1.4.1",
+            "localPath": "AWSSDK.S3.dll"
           }
         }
       },
-      "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.15": {
+      "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.16": {
         "dependencies": {
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
         },
         "runtime": {
           "lib/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll": {
-            "assemblyVersion": "10.0.15.0",
-            "fileVersion": "10.0.1526.53008"
+            "assemblyVersion": "10.0.16.0",
+            "fileVersion": "10.0.1626.57010",
+            "localPath": "Microsoft.AspNetCore.Authentication.JwtBearer.dll"
           }
         }
       },
@@ -63,37 +67,41 @@
         "runtime": {
           "lib/net10.0/Microsoft.Bcl.Cryptography.dll": {
             "assemblyVersion": "10.0.0.2",
-            "fileVersion": "10.0.225.61305"
+            "fileVersion": "10.0.225.61305",
+            "localPath": "Microsoft.Bcl.Cryptography.dll"
           }
         }
       },
-      "Microsoft.EntityFrameworkCore/10.0.4": {
+      "Microsoft.EntityFrameworkCore/10.0.15": {
         "dependencies": {
-          "Microsoft.EntityFrameworkCore.Abstractions": "10.0.4"
+          "Microsoft.EntityFrameworkCore.Abstractions": "10.0.15"
         },
         "runtime": {
           "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {
-            "assemblyVersion": "10.0.4.0",
-            "fileVersion": "10.0.426.12010"
+            "assemblyVersion": "10.0.15.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.EntityFrameworkCore.dll"
           }
         }
       },
-      "Microsoft.EntityFrameworkCore.Abstractions/10.0.4": {
+      "Microsoft.EntityFrameworkCore.Abstractions/10.0.15": {
         "runtime": {
           "lib/net10.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
-            "assemblyVersion": "10.0.4.0",
-            "fileVersion": "10.0.426.12010"
+            "assemblyVersion": "10.0.15.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.EntityFrameworkCore.Abstractions.dll"
           }
         }
       },
-      "Microsoft.EntityFrameworkCore.Relational/10.0.4": {
+      "Microsoft.EntityFrameworkCore.Relational/10.0.15": {
         "dependencies": {
-          "Microsoft.EntityFrameworkCore": "10.0.4"
+          "Microsoft.EntityFrameworkCore": "10.0.15"
         },
         "runtime": {
           "lib/net10.0/Microsoft.EntityFrameworkCore.Relational.dll": {
-            "assemblyVersion": "10.0.4.0",
-            "fileVersion": "10.0.426.12010"
+            "assemblyVersion": "10.0.15.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.EntityFrameworkCore.Relational.dll"
           }
         }
       },
@@ -101,7 +109,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.IdentityModel.Abstractions.dll": {
             "assemblyVersion": "8.19.2.0",
-            "fileVersion": "8.19.2.26195"
+            "fileVersion": "8.19.2.26195",
+            "localPath": "Microsoft.IdentityModel.Abstractions.dll"
           }
         }
       },
@@ -112,7 +121,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.IdentityModel.JsonWebTokens.dll": {
             "assemblyVersion": "8.19.2.0",
-            "fileVersion": "8.19.2.26195"
+            "fileVersion": "8.19.2.26195",
+            "localPath": "Microsoft.IdentityModel.JsonWebTokens.dll"
           }
         }
       },
@@ -123,7 +133,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.IdentityModel.Logging.dll": {
             "assemblyVersion": "8.19.2.0",
-            "fileVersion": "8.19.2.26195"
+            "fileVersion": "8.19.2.26195",
+            "localPath": "Microsoft.IdentityModel.Logging.dll"
           }
         }
       },
@@ -134,7 +145,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.IdentityModel.Protocols.dll": {
             "assemblyVersion": "8.19.2.0",
-            "fileVersion": "8.19.2.26195"
+            "fileVersion": "8.19.2.26195",
+            "localPath": "Microsoft.IdentityModel.Protocols.dll"
           }
         }
       },
@@ -146,7 +158,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": {
             "assemblyVersion": "8.19.2.0",
-            "fileVersion": "8.19.2.26195"
+            "fileVersion": "8.19.2.26195",
+            "localPath": "Microsoft.IdentityModel.Protocols.OpenIdConnect.dll"
           }
         }
       },
@@ -158,7 +171,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.IdentityModel.Tokens.dll": {
             "assemblyVersion": "8.19.2.0",
-            "fileVersion": "8.19.2.26195"
+            "fileVersion": "8.19.2.26195",
+            "localPath": "Microsoft.IdentityModel.Tokens.dll"
           }
         }
       },
@@ -166,28 +180,31 @@
         "runtime": {
           "lib/net8.0/Microsoft.OpenApi.dll": {
             "assemblyVersion": "2.3.0.0",
-            "fileVersion": "2.3.0.0"
+            "fileVersion": "2.3.0.0",
+            "localPath": "Microsoft.OpenApi.dll"
           }
         }
       },
-      "Npgsql/10.0.3": {
+      "Npgsql/10.0.4": {
         "runtime": {
           "lib/net10.0/Npgsql.dll": {
-            "assemblyVersion": "10.0.3.0",
-            "fileVersion": "10.0.3.0"
+            "assemblyVersion": "10.0.4.0",
+            "fileVersion": "10.0.4.0",
+            "localPath": "Npgsql.dll"
           }
         }
       },
-      "Npgsql.EntityFrameworkCore.PostgreSQL/10.0.3": {
+      "Npgsql.EntityFrameworkCore.PostgreSQL/10.0.4": {
         "dependencies": {
-          "Microsoft.EntityFrameworkCore": "10.0.4",
-          "Microsoft.EntityFrameworkCore.Relational": "10.0.4",
-          "Npgsql": "10.0.3"
+          "Microsoft.EntityFrameworkCore": "10.0.15",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
+          "Npgsql": "10.0.4"
         },
         "runtime": {
           "lib/net10.0/Npgsql.EntityFrameworkCore.PostgreSQL.dll": {
-            "assemblyVersion": "10.0.3.0",
-            "fileVersion": "10.0.3.0"
+            "assemblyVersion": "10.0.4.0",
+            "fileVersion": "10.0.4.0",
+            "localPath": "Npgsql.EntityFrameworkCore.PostgreSQL.dll"
           }
         }
       },
@@ -205,7 +222,8 @@
         "runtime": {
           "lib/net10.0/Swashbuckle.AspNetCore.Swagger.dll": {
             "assemblyVersion": "10.0.1.0",
-            "fileVersion": "10.0.1.1964"
+            "fileVersion": "10.0.1.1964",
+            "localPath": "Swashbuckle.AspNetCore.Swagger.dll"
           }
         }
       },
@@ -216,7 +234,8 @@
         "runtime": {
           "lib/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll": {
             "assemblyVersion": "10.0.1.0",
-            "fileVersion": "10.0.1.1964"
+            "fileVersion": "10.0.1.1964",
+            "localPath": "Swashbuckle.AspNetCore.SwaggerGen.dll"
           }
         }
       },
@@ -224,7 +243,8 @@
         "runtime": {
           "lib/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll": {
             "assemblyVersion": "10.0.1.0",
-            "fileVersion": "10.0.1.1964"
+            "fileVersion": "10.0.1.1964",
+            "localPath": "Swashbuckle.AspNetCore.SwaggerUI.dll"
           }
         }
       },
@@ -236,7 +256,8 @@
         "runtime": {
           "lib/net10.0/System.IdentityModel.Tokens.Jwt.dll": {
             "assemblyVersion": "8.19.2.0",
-            "fileVersion": "8.19.2.26195"
+            "fileVersion": "8.19.2.26195",
+            "localPath": "System.IdentityModel.Tokens.Jwt.dll"
           }
         }
       },
@@ -244,7 +265,8 @@
         "runtime": {
           "lib/net10.0/System.IO.Hashing.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.26.53018",
+            "localPath": "System.IO.Hashing.dll"
           }
         }
       },
@@ -269,11 +291,11 @@
       },
       "DreamurDetector.Infrastructure/1.0.0": {
         "dependencies": {
-          "AWSSDK.S3": "4.1.1",
+          "AWSSDK.S3": "4.1.4.1",
           "DreamurDetector.Application": "1.0.0",
           "DreamurDetector.Domain": "1.0.0",
-          "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.15",
-          "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.3"
+          "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.16",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.4"
         },
         "runtime": {
           "DreamurDetector.Infrastructure.dll": {
@@ -290,12 +312,12 @@
       "serviceable": false,
       "sha512": ""
     },
-    "AWSSDK.Core/4.1.1.1": {
+    "AWSSDK.Core/4.1.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-paZNy+g/hXMCsEpWvmOFr14x9gVzIY2JRSzSk+nXpKcnaASxEFBMWE4CNBuI/WwGN1ygTwojRTsPRn3yXuhSYQ==",
-      "path": "awssdk.core/4.1.1.1",
-      "hashPath": "awssdk.core.4.1.1.1.nupkg.sha512"
+      "sha512": "sha512-AGRWhHs2x2m8f7DdghQ28whJ8zPFljwpFFJgNkKzuN3g2aXy3CuFZay/ewGuTSYkEL1lk+U5XgOIvMqaOW++Ag==",
+      "path": "awssdk.core/4.1.2",
+      "hashPath": "awssdk.core.4.1.2.nupkg.sha512"
     },
     "AWSSDK.Extensions.Numerics/4.1.0": {
       "type": "package",
@@ -304,19 +326,19 @@
       "path": "awssdk.extensions.numerics/4.1.0",
       "hashPath": "awssdk.extensions.numerics.4.1.0.nupkg.sha512"
     },
-    "AWSSDK.S3/4.1.1": {
+    "AWSSDK.S3/4.1.4.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-iqT0dNuaUHkh4hHyG40/brQj0220YomPzAmhSrx82xul+LNTUTMzxcQSQrD+rvtHMlOwxmqaN+xhCnthgKNIFw==",
-      "path": "awssdk.s3/4.1.1",
-      "hashPath": "awssdk.s3.4.1.1.nupkg.sha512"
+      "sha512": "sha512-7BE9TbQuynQL9JZmqjGQFVSBT7cIIfcD/Da9Sa89aapFlNSfgS1i65wE9MQ4FGlKHjPFxp5n9AN+tPZSHQDXvw==",
+      "path": "awssdk.s3/4.1.4.1",
+      "hashPath": "awssdk.s3.4.1.4.1.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.15": {
+    "Microsoft.AspNetCore.Authentication.JwtBearer/10.0.16": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Y8VbPrQuABpTkMrqO/K2URdfqBBheri/YDcB+sO530arpqsy7vsd/go/YfEP8XaRkACWPQV2gPxedl7dnxp0zg==",
-      "path": "microsoft.aspnetcore.authentication.jwtbearer/10.0.15",
-      "hashPath": "microsoft.aspnetcore.authentication.jwtbearer.10.0.15.nupkg.sha512"
+      "sha512": "sha512-eN8Y/Vybokgsl0kP1EwfknaAqyb/0AH2W9bJmk1jrhxh1z+q0iTi7vV/qMJOZFKU+YqaaVhpLFw7pEaGja0jGQ==",
+      "path": "microsoft.aspnetcore.authentication.jwtbearer/10.0.16",
+      "hashPath": "microsoft.aspnetcore.authentication.jwtbearer.10.0.16.nupkg.sha512"
     },
     "Microsoft.Bcl.Cryptography/10.0.2": {
       "type": "package",
@@ -325,26 +347,26 @@
       "path": "microsoft.bcl.cryptography/10.0.2",
       "hashPath": "microsoft.bcl.cryptography.10.0.2.nupkg.sha512"
     },
-    "Microsoft.EntityFrameworkCore/10.0.4": {
+    "Microsoft.EntityFrameworkCore/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-kzTsfFK2GCytp6DDTfQOmxPU4gbGdrIlP7PxrxF3ESNLtfXrC8BoUVZENBN2WORlZPAD7CVX6AYIglgkpXQooA==",
-      "path": "microsoft.entityframeworkcore/10.0.4",
-      "hashPath": "microsoft.entityframeworkcore.10.0.4.nupkg.sha512"
+      "sha512": "sha512-cp0ocqFrk6SXPy5xAI4gf2RlTk7jO4LcybDGWKp5F5zjPKyn2fEulElXIrCWreQFe8/4u01xoVhscrabhOOnhw==",
+      "path": "microsoft.entityframeworkcore/10.0.15",
+      "hashPath": "microsoft.entityframeworkcore.10.0.15.nupkg.sha512"
     },
-    "Microsoft.EntityFrameworkCore.Abstractions/10.0.4": {
+    "Microsoft.EntityFrameworkCore.Abstractions/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-qDcJqCfN1XYyX0ID/Hd9/kQTRvlia8S+Yuwyl9uFhBIKnOCbl9WMdGQCzbZUKbkpkfvf3P9CDdXsnxHyE3O0Aw==",
-      "path": "microsoft.entityframeworkcore.abstractions/10.0.4",
-      "hashPath": "microsoft.entityframeworkcore.abstractions.10.0.4.nupkg.sha512"
+      "sha512": "sha512-aLHlTnngp1CcWF5gWbqNwcfROjINCaQVKoySCFpl8O/EQaCdvtW+miv9KoSpKDtWIN+W7lZ8yr4KnbK3hp9oYQ==",
+      "path": "microsoft.entityframeworkcore.abstractions/10.0.15",
+      "hashPath": "microsoft.entityframeworkcore.abstractions.10.0.15.nupkg.sha512"
     },
-    "Microsoft.EntityFrameworkCore.Relational/10.0.4": {
+    "Microsoft.EntityFrameworkCore.Relational/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-DOTjTHy93W3TwpMLM4SCm0n57Sc0Jj3+m2S6LSTstKyBB34eT1UouaMS19mpWwvtj42+sRiEjA3+rOTNoNzXFQ==",
-      "path": "microsoft.entityframeworkcore.relational/10.0.4",
-      "hashPath": "microsoft.entityframeworkcore.relational.10.0.4.nupkg.sha512"
+      "sha512": "sha512-8rEj7IN4+cW1fXkENqCsHeqDrty3izIvWIw6YlXA3sYLPpie1S1MMAWrF3/QjPSI9AWL3sXT6tQqBeNeX6QWEw==",
+      "path": "microsoft.entityframeworkcore.relational/10.0.15",
+      "hashPath": "microsoft.entityframeworkcore.relational.10.0.15.nupkg.sha512"
     },
     "Microsoft.IdentityModel.Abstractions/8.19.2": {
       "type": "package",
@@ -395,19 +417,19 @@
       "path": "microsoft.openapi/2.3.0",
       "hashPath": "microsoft.openapi.2.3.0.nupkg.sha512"
     },
-    "Npgsql/10.0.3": {
+    "Npgsql/10.0.4": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-7nb5YzXuvWWJxB0J8DiyL3we+X4FOctZrt0fIBnucOIaIevFEEwGQVZKtiu9olXdlNAK1eNgqSral6r/jlhI4w==",
-      "path": "npgsql/10.0.3",
-      "hashPath": "npgsql.10.0.3.nupkg.sha512"
+      "sha512": "sha512-m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw==",
+      "path": "npgsql/10.0.4",
+      "hashPath": "npgsql.10.0.4.nupkg.sha512"
     },
-    "Npgsql.EntityFrameworkCore.PostgreSQL/10.0.3": {
+    "Npgsql.EntityFrameworkCore.PostgreSQL/10.0.4": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-IPGrrZnRkuW7OlHDhUESZz4G5DLkW7Nej/O3Cx+0iTsgyU5XJxBgpsvTHLloo3WWuAKKbDHXBvWPVkX1deRh1Q==",
-      "path": "npgsql.entityframeworkcore.postgresql/10.0.3",
-      "hashPath": "npgsql.entityframeworkcore.postgresql.10.0.3.nupkg.sha512"
+      "sha512": "sha512-KRFbmHOn260bgSSQTKZsKtvEFW1k1AaZUtb/IPmW31M47qMkzAOglP7FHQgMeqpZeMJ2rjRwczfEUP5lyWUAdA==",
+      "path": "npgsql.entityframeworkcore.postgresql/10.0.4",
+      "hashPath": "npgsql.entityframeworkcore.postgresql.10.0.4.nupkg.sha512"
     },
     "Swashbuckle.AspNetCore/10.0.1": {
       "type": "package",

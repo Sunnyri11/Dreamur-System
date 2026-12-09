@@ -136,14 +136,24 @@
             Flujo: validar acceso -> llamar al generador -> subir el GLB al bucket -> registrar la fila en modelos_3d.
             </summary>
         </member>
-        <member name="M:DreamurDetector.Infrastructure.Services.Modelo3DService.LeerImagenAsync(DreamurDetector.Domain.Entities.RadiografiaArchivo,System.Threading.CancellationToken)">
-            <summary>Imagen original en memoria, o null si no cabe en el límite del generador (se genera sin ella).</summary>
+        <member name="M:DreamurDetector.Infrastructure.Services.Modelo3DService.LeerImagenAsync(DreamurDetector.Domain.Entities.Deteccion,System.Threading.CancellationToken)">
+            <summary>
+            Imagen que se manda al generador. Preferimos el corte PNG que guardó el detector (vistas/{id}/corte.png):
+            existe también para PDF, DICOM, NIfTI y ZIP, que el generador no sabe leer. Si no está, se usa el original
+            solo cuando ya es una imagen simple; si tampoco cabe en el límite, se genera sin ella (corte por defecto).
+            </summary>
         </member>
         <member name="T:DreamurDetector.Infrastructure.Services.PerfilService">
             <summary>Perfil del propio usuario autenticado (paciente, médico o administrador): ver y editar sus datos.</summary>
         </member>
         <member name="M:DreamurDetector.Infrastructure.Services.PerfilService.#ctor(DreamurDetector.Infrastructure.Persistence.AppDbContext,DreamurDetector.Application.Common.ICurrentUser,DreamurDetector.Application.Interfaces.IAuditoriaService)">
             <summary>Perfil del propio usuario autenticado (paciente, médico o administrador): ver y editar sus datos.</summary>
+        </member>
+        <member name="M:DreamurDetector.Infrastructure.Services.RadiografiaService.DetectarArchivo(System.Byte[],System.String)">
+            <summary>
+            Valida el archivo por sus "magic bytes" (no confía en el Content-Type ni solo en la extensión).
+            Devuelve (formato, mime, extensión). Formatos: imagen, pdf, dicom, nifti, zip.
+            </summary>
         </member>
         <member name="M:DreamurDetector.Infrastructure.Services.RadiografiaService.DetectarImagen(System.Byte[])">
             <summary>Valida la imagen por sus "magic bytes" (no confía en la extensión ni en el Content-Type).</summary>

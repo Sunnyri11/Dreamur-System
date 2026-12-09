@@ -25,6 +25,15 @@
         <member name="P:DreamurDetector.Application.Dtos.GenerarModelo3DRequest.Vasos">
             <summary>Red de vasos decorativa hacia el tumor.</summary>
         </member>
+        <member name="P:DreamurDetector.Application.Dtos.GenerarModelo3DRequest.Desplazamiento">
+            <summary>
+            SOLO MÉDICO. Ajuste manual de la posición del tumor: [x, y, z] en fracción del semieje del cerebro
+            (x = derecha del paciente, y = anterior, z = arriba), cada valor entre -1 y 1. Implica regenerar.
+            </summary>
+        </member>
+        <member name="P:DreamurDetector.Application.Dtos.GenerarModelo3DRequest.Escala">
+            <summary>SOLO MÉDICO. Tamaño relativo del tumor (0.5 a 2). 1 = el que estimó el detector.</summary>
+        </member>
         <member name="P:DreamurDetector.Application.Dtos.PacienteFiltro.Buscar">
             <summary>Busca por nombre, código (PAC-...) o documento.</summary>
         </member>
@@ -61,6 +70,12 @@
         <member name="P:DreamurDetector.Application.Dtos.SubirRadiografiaRequest.TipoTumorDataset">
             <summary>Solo dataset: código de tipo de tumor para crear la etiqueta inicial.</summary>
         </member>
+        <member name="T:DreamurDetector.Application.Interfaces.DetectorCorte">
+            <summary>Miniatura de un corte analizado (JPEG) y su índice dentro del archivo original.</summary>
+        </member>
+        <member name="M:DreamurDetector.Application.Interfaces.DetectorCorte.#ctor(System.Int32,System.Byte[])">
+            <summary>Miniatura de un corte analizado (JPEG) y su índice dentro del archivo original.</summary>
+        </member>
         <member name="P:DreamurDetector.Application.Interfaces.IPasswordHasher.DummyHash">
             <summary>Hash válido pero inventado, para igualar tiempos cuando el usuario no existe.</summary>
         </member>
@@ -79,10 +94,16 @@
         <member name="M:DreamurDetector.Application.Interfaces.IAuthService.ReenviarVerificacionPublicaAsync(DreamurDetector.Application.Dtos.ReenviarVerificacionRequest,System.Threading.CancellationToken)">
             <summary>Reenvío sin sesión (para quien aún no puede iniciarla). No revela si el correo existe.</summary>
         </member>
+        <member name="M:DreamurDetector.Application.Interfaces.IDeteccionService.ObtenerVistaAsync(System.Guid,System.String,System.Nullable{System.Int32},System.Threading.CancellationToken)">
+            <summary>Imagen de una detección: modo "calor" (mapa de calor), "corte" (corte representativo sin calor) o "mini" (miniatura nº orden).</summary>
+        </member>
+        <member name="M:DreamurDetector.Application.Interfaces.IDeteccionService.ObtenerVistaRadiografiaAsync(System.Guid,System.String,System.Threading.CancellationToken)">
+            <summary>Lo mismo pero de la última detección de una radiografía; si es una imagen simple y no hay calor, devuelve el original.</summary>
+        </member>
         <member name="T:DreamurDetector.Application.Interfaces.GeneradorSolicitud">
             <summary>Lo que se envía a Dreamur-Generate_Model: tipo, zonas de la detección y, si cabe, la imagen original.</summary>
         </member>
-        <member name="M:DreamurDetector.Application.Interfaces.GeneradorSolicitud.#ctor(System.String,System.Collections.Generic.IReadOnlyList{DreamurDetector.Application.Interfaces.DetectorZona},System.String,System.String,System.Boolean,System.Byte[])">
+        <member name="M:DreamurDetector.Application.Interfaces.GeneradorSolicitud.#ctor(System.String,System.Collections.Generic.IReadOnlyList{DreamurDetector.Application.Interfaces.DetectorZona},System.String,System.String,System.Boolean,System.Byte[],System.Double[],System.Double)">
             <summary>Lo que se envía a Dreamur-Generate_Model: tipo, zonas de la detección y, si cabe, la imagen original.</summary>
         </member>
         <member name="T:DreamurDetector.Application.Interfaces.IGeneradorClient">

@@ -25,6 +25,15 @@
         <member name="P:DreamurDetector.Domain.Entities.ModeloVersion.Metricas">
             <summary>JSONB serializado.</summary>
         </member>
+        <member name="P:DreamurDetector.Domain.Entities.Deteccion.Informe">
+            <summary>JSONB serializado: informe base del Detector (hallazgo, nivel de evolución, avisos).</summary>
+        </member>
+        <member name="P:DreamurDetector.Domain.Entities.Deteccion.OverlayKey">
+            <summary>Clave en el almacenamiento del mapa de calor (PNG). null = sin vista de calor.</summary>
+        </member>
+        <member name="P:DreamurDetector.Domain.Entities.Deteccion.CortesVista">
+            <summary>JSONB: índices (dentro del archivo original) de las miniaturas guardadas, p. ej. [3,7,12].</summary>
+        </member>
         <member name="P:DreamurDetector.Domain.Entities.Deteccion.Probabilidades">
             <summary>JSONB serializado.</summary>
         </member>

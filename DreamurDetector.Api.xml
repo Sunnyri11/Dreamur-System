@@ -63,6 +63,9 @@
         <member name="M:DreamurDetector.Api.Controllers.DeteccionesController.Historial(System.Guid,System.Threading.CancellationToken)">
             <summary>Historial de detecciones de una radiografía (más reciente primero).</summary>
         </member>
+        <member name="M:DreamurDetector.Api.Controllers.DeteccionesController.Vista(System.Guid,System.String,System.Nullable{System.Int32},System.Threading.CancellationToken)">
+            <summary>Imagen de una detección: modo=calor (mapa de calor), corte (corte representativo) o mini (miniatura nº orden).</summary>
+        </member>
         <member name="M:DreamurDetector.Api.Controllers.DeteccionesController.Obtener(System.Guid,System.Threading.CancellationToken)">
             <summary>Detalle de una detección.</summary>
         </member>
@@ -166,7 +169,10 @@
             <summary>Imágenes de cerebro (MRI / TC). Los pacientes solo ven las suyas.</summary>
         </member>
         <member name="M:DreamurDetector.Api.Controllers.RadiografiasController.Subir(DreamurDetector.Api.Models.SubirRadiografiaForm,System.Threading.CancellationToken)">
-            <summary>Sube una imagen (multipart/form-data). Máx. 20 MB; JPEG, PNG o WEBP.</summary>
+            <summary>
+            Sube un estudio (multipart/form-data): imagen JPEG/PNG/WEBP, PDF con cortes, DICOM, NIfTI (.nii/.nii.gz) o ZIP.
+            El tamaño máximo real lo fija Storage:MaxFileMb (por defecto 20 MB; súbelo con la variable Storage__MaxFileMb).
+            </summary>
         </member>
         <member name="M:DreamurDetector.Api.Controllers.RadiografiasController.Listar(DreamurDetector.Application.Dtos.RadiografiaFiltro,System.Threading.CancellationToken)">
             <summary>Lista radiografías con filtros y paginación.</summary>
@@ -175,7 +181,13 @@
             <summary>Detalle de una radiografía (con etiqueta y última detección).</summary>
         </member>
         <member name="M:DreamurDetector.Api.Controllers.RadiografiasController.Archivo(System.Guid,System.Threading.CancellationToken)">
-            <summary>Descarga/visualiza la imagen original.</summary>
+            <summary>Descarga el archivo original (imagen, PDF, DICOM, NIfTI o ZIP).</summary>
+        </member>
+        <member name="M:DreamurDetector.Api.Controllers.RadiografiasController.Vista(System.Guid,System.String,DreamurDetector.Application.Interfaces.IDeteccionService,System.Threading.CancellationToken)">
+            <summary>
+            Imagen para mostrar en pantalla. modo=corte (por defecto): la imagen o el corte representativo; modo=calor: con el
+            mapa de calor de la última detección. Para PDF, DICOM, NIfTI y ZIP hay que haber analizado el estudio antes.
+            </summary>
         </member>
         <member name="M:DreamurDetector.Api.Controllers.RadiografiasController.Eliminar(System.Guid,System.Threading.CancellationToken)">
             <summary>Borrado lógico. El paciente borra solo lo que subió; el admin cualquiera.</summary>
@@ -214,7 +226,7 @@
             <summary>Formulario multipart/form-data para subir una imagen de cerebro (MRI o TC).</summary>
         </member>
         <member name="P:DreamurDetector.Api.Models.SubirRadiografiaForm.Archivo">
-            <summary>Imagen JPEG, PNG o WEBP.</summary>
+            <summary>Imagen (JPEG, PNG, WEBP), PDF con cortes, DICOM (.dcm), NIfTI (.nii / .nii.gz) o ZIP.</summary>
         </member>
         <member name="P:DreamurDetector.Api.Models.SubirRadiografiaForm.Modalidad">
             <summary>mri | tc</summary>
